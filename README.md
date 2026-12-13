@@ -1,4 +1,4 @@
-# C&C Unisex Hair Salon – Online Booking System
+# C&C Unisex Hair Design
 
 A generic, configurable hair salon website and appointment management system built using **Node.js, Express.js, SQLite, HTML, CSS, and JavaScript**.
 
