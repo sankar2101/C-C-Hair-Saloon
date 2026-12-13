@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>C & C  |Unisex Hair Design </title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+    <header class="site-header"><a class="brand" href="#home"><span class="brand-mark">S</span><span
+                id="brandName">C & C<small>HAIR • STYLE • YOU</small></span></a>
+        <nav><a href="#services">Services</a><a href="#about">About</a><a href="#booking" class="nav-cta">Book an
+                appointment</a></nav>
+    </header>
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-copy">
+                <p class="eyebrow">YOUR STYLE. YOUR MOMENT.</p>
+                <h1>Look good.<br><em>Feel amazing.</em></h1>
+                <p class="hero-text">A fresh cut, a new colour, or a little time just for you. Discover your style with
+                    our team of professionals.</p><a class="button" href="#booking">Reserve your chair
+                    <span>↗</span></a>
+                <p class="hero-note">Thoughtful service · Skilled stylists · Your time matters</p>
+            </div>
+            <div class="hero-art">
+                <div class="hero-photo" style="background-image: url('/img/Salon-Entrce.jpeg');"></div>
+                <div class="photo-tag"><b>45</b><span>minutes<br>just for you</span></div>
+                <div class="vertical-word">C & C Unisex Salon · EST. 2020</div>
+            </div>
+        </section>
+        <section class="services section" id="services">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">WHAT WE DO</p>
+                    <h2>Made for your <em>kind of style.</em></h2>
+                </div>
+                <p>From everyday essentials to a whole new look, find the service that feels right.</p>
+            </div>
+            <div class="service-grid" id="serviceCards">
+                <article class="service-card"><span>01</span>
+                    <h3>Haircut</h3>
+                    <p>A fresh shape, tailored to you.</p>
+                </article>
+                <article class="service-card"><span>02</span>
+                    <h3>Hair Wash</h3>
+                    <p>A refreshing reset for your hair.</p>
+                </article>
+                <article class="service-card"><span>03</span>
+                    <h3>Hair Styling</h3>
+                    <p>Finish your look for any occasion.</p>
+                </article>
+                <article class="service-card"><span>04</span>
+                    <h3>Hair Colour</h3>
+                    <p>Bring your colour vision to life.</p>
+                </article>
+            </div>
+        </section>
+        <section class="about section" id="about">
+            <div class="about-image"></div>
+            <div>
+                <p class="eyebrow">A LITTLE ABOUT US</p>
+                <h2>Your chair.<br><em>Your confidence.</em></h2>
+                <p>We believe a salon visit should feel easy, welcoming and personal. Our stylists take time to
+                    understand what you want and help you leave feeling your best.</p><a href="#booking"
+                    class="text-link">Come say hello ↗</a>
+            </div>
+        </section>
+        <section class="booking-section section" id="booking">
+            <div class="booking-intro">
+                <p class="eyebrow">MAKE SOME TIME FOR YOU</p>
+                <h2>Book your <em>appointment.</em></h2>
+                <p>Choose a date and an available 45-minute time slot. We'll save your place.</p>
+                <div class="booking-points"><span>✦ 45-minute appointments</span><span>✦ Live slot
+                        availability</span><span>✦ Easy online booking</span></div>
+            </div>
+            <form id="bookingForm" class="booking-card">
+                <div class="form-top">
+                    <div>
+                        <p class="eyebrow">ONLINE BOOKING</p>
+                        <h3>Let's get you booked</h3>
+                    </div><span class="duration-pill">45 MIN</span>
+                </div>
+                <div class="form-grid"><label>Your name<input name="customerName" required placeholder="Full name"
+                            maxlength="100"></label><label>Phone number<input name="phone" required
+                            placeholder="Mobile number" maxlength="25"></label><label class="full">Email address
+                        <small>(optional)</small><input name="email" type="email"
+                            placeholder="you@example.com"></label><label class="full">Choose a service<select
+                            name="service" id="serviceSelect" required>
+                            <option value="">Select a service</option>
+                        </select></label><label class="full">Preferred stylist<select name="employeeId"
+                            id="employeeSelect">
+                            <option value="any">Any available stylist</option>
+                        </select><small class="field-hint">Choose a stylist or let us assign the first available team
+                            member.</small></label><label class="full">Appointment date<input name="date"
+                            id="bookingDate" type="date" required></label></div>
+                <div class="slot-heading"><b>Available time slots</b><span id="slotHint">Select a date first</span>
+                </div>
+                <div id="timeSlots" class="time-slots">
+                    <p class="empty-state">Your available times will appear here.</p>
+                </div><input type="hidden" name="time" id="selectedTime" required><label
+                    class="full notes-label">Anything we should know? <small>(optional)</small><textarea name="notes"
+                        rows="2" placeholder="Your preferences or notes"></textarea></label><button
+                    class="button submit-button" type="submit">Confirm appointment <span>↗</span></button>
+                <p class="form-message" id="bookingMessage" role="status"></p>
+            </form>
+        </section>
+    </main>
+    <footer>
+        <a class="brand footer-brand" href="#home"><span class="brand-mark">S</span><span id="footerName">C & C<small>HAIR • STYLE • YOU</small></span></a>
+        <p>Good hair days start here.</p><a href="/admin" class="admin-link">Admin login</a><small>© <span
+                id="year"></span>C&C Unisex Hair Saloon. All rights reserved.</small>
+    </footer>
+    <script src="/js/app.js"></script>
+    <script src="/js/admin.js"></script>
+    <script src="/js/admin-calendar.js"></script>
+</body>
+
+</html>

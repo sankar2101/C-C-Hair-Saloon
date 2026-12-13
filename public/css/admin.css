@@ -1,0 +1,500 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+:root {
+    --ink: #282720;
+    --olive: #68745b;
+    --cream: #f7f4ee;
+    --line: #e8e3d9;
+    --muted: #77736b
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    background: #f7f6f2;
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif
+}
+
+header {
+    height: 70px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6vw;
+    border-bottom: 1px solid var(--line);
+    font-size: 12px;
+    letter-spacing: .1em
+}
+
+header span {
+    color: var(--olive);
+    font-size: 9px;
+    margin-left: 8px
+}
+
+.back {
+    color: var(--muted);
+    letter-spacing: 0
+}
+
+main {
+    max-width: 1180px;
+    margin: 55px auto;
+    padding: 0 25px
+}
+
+.hidden {
+    display: none !important
+}
+
+.login-card {
+    max-width: 430px;
+    margin: 65px auto;
+    background: white;
+    padding: 38px;
+    border: 1px solid var(--line)
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: .2em;
+    color: var(--olive);
+    font-weight: 700
+}
+
+.login-card h1,
+.welcome h1 {
+    font: 45px 'Playfair Display';
+    margin: 10px 0
+}
+
+.login-card>p:not(.eyebrow),
+.welcome p:not(.eyebrow) {
+    color: var(--muted);
+    font-size: 13px
+}
+
+.login-card form {
+    display: grid;
+    gap: 16px;
+    margin: 28px 0
+}
+
+.login-card label,
+.settings-grid>label {
+    font-size: 11px;
+    font-weight: 700;
+    display: grid;
+    gap: 8px
+}
+
+input {
+    padding: 12px;
+    border: 1px solid var(--line);
+    background: #fff;
+    font: 12px 'DM Sans';
+    min-width: 0
+}
+
+.primary {
+    border: 0;
+    background: var(--olive);
+    color: white;
+    padding: 13px 18px;
+    font: 600 12px 'DM Sans';
+    cursor: pointer
+}
+
+.login-card small {
+    font-size: 10px;
+    line-height: 1.6;
+    color: var(--muted)
+}
+
+.message {
+    font-size: 12px;
+    color: #a13d32
+}
+
+.welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px
+}
+
+.stat {
+    background: white;
+    border: 1px solid var(--line);
+    padding: 20px 28px;
+    min-width: 180px
+}
+
+.stat span {
+    display: block;
+    color: var(--muted);
+    font-size: 10px
+}
+
+.stat b {
+    display: block;
+    font: 38px 'Playfair Display';
+    margin-top: 7px
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 20px
+}
+
+.tab {
+    background: transparent;
+    border: 0;
+    padding: 14px 18px;
+    font: 600 12px 'DM Sans';
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent
+}
+
+.tab.active {
+    color: var(--olive);
+    border-color: var(--olive)
+}
+
+.panel {
+    background: white;
+    border: 1px solid var(--line);
+    padding: 25px;
+    margin-bottom: 25px
+}
+
+.panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px
+}
+
+.panel h2 {
+    font: 27px 'Playfair Display';
+    margin: 0
+}
+
+.panel-head p {
+    font-size: 11px;
+    color: var(--muted)
+}
+
+.date-filter {
+    display: grid;
+    gap: 6px;
+    font-size: 10px;
+    color: var(--muted)
+}
+
+.table-wrap {
+    overflow-x: auto
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+    white-space: nowrap
+}
+
+th {
+    text-align: left;
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: .08em;
+    background: var(--cream)
+}
+
+th,
+td {
+    padding: 13px 11px;
+    border-bottom: 1px solid var(--line)
+}
+
+td select {
+    padding: 7px;
+    border: 1px solid var(--line);
+    font: 11px 'DM Sans'
+}
+
+.settings-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px
+}
+
+.settings-grid small {
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 400
+}
+
+.full {
+    grid-column: 1/-1
+}
+
+.days {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px
+}
+
+.days label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 400;
+    background: var(--cream);
+    padding: 9px
+}
+
+.days input {
+    accent-color: var(--olive)
+}
+
+.info-box {
+    padding: 14px;
+    background: var(--cream);
+    font-size: 11px;
+    color: var(--muted)
+}
+
+.settings-grid button {
+    justify-self: start
+}
+
+.employee-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 10px
+}
+
+.employee-list {
+    margin-top: 22px
+}
+
+.employee-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 4px;
+    border-bottom: 1px solid var(--line);
+    font-size: 12px
+}
+
+.employee-row small {
+    display: block;
+    color: var(--muted);
+    margin-top: 4px
+}
+
+.ghost {
+    border: 1px solid var(--line);
+    background: white;
+    padding: 9px 13px;
+    cursor: pointer
+}
+
+@media(max-width:650px) {
+    main {
+        margin: 30px auto;
+        padding: 0 14px
+    }
+
+    .welcome {
+        align-items: flex-start;
+        gap: 15px;
+        flex-direction: column
+    }
+
+    .panel {
+        padding: 17px
+    }
+
+    .panel-head {
+        align-items: flex-start;
+        gap: 12px;
+        flex-direction: column
+    }
+
+    .settings-grid,
+    .employee-form {
+        grid-template-columns: 1fr
+    }
+
+    .full {
+        grid-column: auto
+    }
+
+    .tabs {
+        overflow: auto
+    }
+
+    .tab {
+        white-space: nowrap;
+        padding: 12px 10px
+    }
+
+    .login-card {
+        padding: 25px;
+        margin: 30px auto
+    }
+}
+
+.subnote {
+    font-size: 11px;
+    color: var(--muted)
+}
+
+.schedule-grid {
+    display: grid;
+    gap: 8px;
+    margin-top: 14px
+}
+
+.schedule-row {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr 1fr 1fr;
+    gap: 10px;
+    align-items: end;
+    background: var(--cream);
+    padding: 12px
+}
+
+.schedule-row>label:not(.day-check) {
+    display: grid;
+    gap: 5px;
+    font-size: 10px;
+    color: var(--muted)
+}
+
+.schedule-row .day-check {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    padding-bottom: 11px
+}
+
+.schedule-row input[type=checkbox] {
+    accent-color: var(--olive)
+}
+
+@media(max-width:650px) {
+    .schedule-row {
+        grid-template-columns: 1fr 1fr
+    }
+
+    .schedule-row .day-check {
+        padding-bottom: 0
+    }
+}
+
+.employee-form-expanded {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(130px, 1fr));
+    gap: 12px;
+    align-items: end
+}
+
+.employee-form-expanded>input,
+.employee-form-expanded>label,
+.leave-panel .employee-form>input,
+.leave-panel .employee-form>select {
+    min-width: 0
+}
+
+.employee-form-expanded label {
+    display: grid;
+    gap: 6px;
+    font-size: 12px;
+    color: #777
+}
+
+.employee-form-expanded input[type=time] {
+    width: 100%
+}
+
+.workday-picks {
+    grid-column: 1/-1;
+    border: 1px solid #e8e3dc;
+    border-radius: 10px;
+    padding: 12px
+}
+
+.workday-picks>b {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 10px
+}
+
+.day-picks {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap
+}
+
+.day-picks label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px
+}
+
+.employee-form-expanded button {
+    grid-column: 1/-1;
+    justify-self: start
+}
+
+.leave-panel {
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid #e9e4dd
+}
+
+.leave-panel h3 {
+    font-family: Georgia, serif;
+    font-weight: 500
+}
+
+.leave-panel .employee-form {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1.5fr auto;
+    gap: 10px
+}
+
+.subnote {
+    font-size: 12px;
+    color: #777
+}
+
+@media(max-width:760px) {
+    .employee-form-expanded {
+        grid-template-columns: 1fr 1fr
+    }
+
+    .leave-panel .employee-form {
+        grid-template-columns: 1fr
+    }
+
+    .day-picks {
+        gap: 10px
+    }
+}

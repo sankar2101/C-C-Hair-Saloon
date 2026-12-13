@@ -1,0 +1,637 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+
+:root {
+    --ink: #25231f;
+    --muted: #77736b;
+    --cream: #f7f4ee;
+    --paper: #fffefa;
+    --olive: #68745b;
+    --line: #e8e3d9;
+    --gold: #b68c57
+}
+
+* {
+    box-sizing: border-box
+}
+
+html {
+    scroll-behavior: smooth
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif
+}
+
+a {
+    color: inherit;
+    text-decoration: none
+}
+
+.site-header {
+    height: 82px;
+    padding: 0 7vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+    background: #fffefa;
+    position: sticky;
+    top: 0;
+    z-index: 5
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    font-size: 13px
+}
+
+.brand small {
+    display: block;
+    font-size: 8px;
+    letter-spacing: .22em;
+    color: var(--muted);
+    margin-top: 5px
+}
+
+.brand-mark {
+    height: 39px;
+    width: 39px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font: italic 25px 'Playfair Display';
+    color: var(--gold)
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+    font-size: 12px;
+    font-weight: 600
+}
+
+nav a:not(.nav-cta) {
+    color: #625f58
+}
+
+.nav-cta {
+    background: var(--ink);
+    color: white;
+    padding: 13px 19px
+}
+
+.hero {
+    min-height: 570px;
+    background: var(--cream);
+    padding: 75px 12vw 70px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 9%
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: .22em;
+    font-weight: 700;
+    color: var(--olive);
+    margin: 0 0 20px
+}
+
+.hero h1,
+h2 {
+    font: 500 clamp(45px, 5.3vw, 72px)/1.08 'Playfair Display', serif;
+    letter-spacing: -.035em;
+    margin: 0
+}
+
+.hero h1 em,
+h2 em {
+    color: var(--olive);
+    font-weight: 500
+}
+
+.hero-text {
+    max-width: 410px;
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 14px;
+    margin: 24px 0 30px
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    background: var(--olive);
+    color: white;
+    border: 0;
+    padding: 16px 21px;
+    font: 600 12px 'DM Sans';
+    cursor: pointer;
+    transition: .2s
+}
+
+.button:hover {
+    background: #4e5b43;
+    transform: translateY(-2px)
+}
+
+.button span {
+    font-size: 18px
+}
+
+.hero-note {
+    font-size: 10px;
+    color: #8b877e;
+    margin-top: 25px;
+    letter-spacing: .05em
+}
+
+.hero-art {
+    height: 400px;
+    position: relative;
+    max-width: 440px;
+    width: 100%;
+    justify-self: end
+}
+
+.hero-photo {
+    height: 100%;
+    width: 82%;
+    margin-left: auto;
+    background:
+        linear-gradient(
+            0deg,
+            rgba(25, 24, 20, .08),
+            rgba(25, 24, 20, .08)
+        );
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.photo-tag {
+    position: absolute;
+    bottom: 35px;
+    left: 0;
+    background: #fffefa;
+    padding: 17px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 10px 30px #00000012
+}
+
+.photo-tag b {
+    font: 42px 'Playfair Display';
+    color: var(--olive)
+}
+
+.photo-tag span {
+    font-size: 10px;
+    line-height: 1.5;
+    color: var(--muted)
+}
+
+.vertical-word {
+    position: absolute;
+    right: -30px;
+    top: 25px;
+    writing-mode: vertical-rl;
+    font-size: 8px;
+    letter-spacing: .25em;
+    color: var(--muted)
+}
+
+.section {
+    padding: 100px 12vw
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 42px;
+    gap: 30px
+}
+
+.section-heading h2,
+.about h2,
+.booking-intro h2 {
+    font-size: clamp(38px, 4.5vw, 57px)
+}
+
+.section-heading>p {
+    max-width: 300px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px
+}
+
+.service-card {
+    background: var(--cream);
+    padding: 28px 22px;
+    min-height: 170px;
+    border-bottom: 2px solid transparent;
+    transition: .2s
+}
+
+.service-card:hover {
+    border-color: var(--olive);
+    transform: translateY(-3px)
+}
+
+.service-card span {
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: .1em
+}
+
+.service-card h3 {
+    font: 22px 'Playfair Display';
+    margin: 23px 0 8px
+}
+
+.service-card p {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.6
+}
+
+.about {
+    background: #f4f1e9;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10%;
+    align-items: center
+}
+
+.about-image {
+    height: 390px;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.about>div:last-child>p:not(.eyebrow) {
+    max-width: 410px;
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--muted);
+    margin: 25px 0
+}
+
+.text-link {
+    font-size: 12px;
+    font-weight: 700;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 6px
+}
+
+.booking-section {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 8%;
+    align-items: start
+}
+
+.booking-intro {
+    position: sticky;
+    top: 120px
+}
+
+.booking-intro>p:not(.eyebrow) {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--muted);
+    max-width: 330px;
+    margin-top: 23px
+}
+
+.booking-points {
+    display: grid;
+    gap: 14px;
+    margin-top: 35px;
+    color: var(--olive);
+    font-size: 11px
+}
+
+.booking-card {
+    padding: 35px;
+    background: #fff;
+    border: 1px solid var(--line);
+    box-shadow: 0 15px 45px #302a1b0a
+}
+
+.form-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 22px;
+    margin-bottom: 23px
+}
+
+.form-top .eyebrow {
+    margin-bottom: 8px
+}
+
+.form-top h3 {
+    font: 25px 'Playfair Display';
+    margin: 0
+}
+
+.duration-pill {
+    font-size: 9px;
+    letter-spacing: .1em;
+    background: var(--cream);
+    padding: 9px 12px;
+    color: var(--olive)
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px 14px
+}
+
+label {
+    display: grid;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #514e47
+}
+
+.full {
+    grid-column: 1/-1
+}
+
+label small {
+    font-weight: 400;
+    color: var(--muted)
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: #fffefa;
+    padding: 12px 13px;
+    font: 12px 'DM Sans';
+    color: var(--ink);
+    outline: none;
+    border-radius: 0
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--olive)
+}
+
+input[type=date] {
+    color-scheme: light
+}
+
+.slot-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 24px 0 12px;
+    font-size: 11px
+}
+
+.slot-heading span {
+    font-weight: 400;
+    color: var(--muted)
+}
+
+.time-slots {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px
+}
+
+.time-slot {
+    padding: 11px 4px;
+    border: 1px solid var(--line);
+    background: white;
+    font: 11px 'DM Sans';
+    cursor: pointer
+}
+
+.time-slot:hover,
+.time-slot.selected {
+    background: var(--olive);
+    border-color: var(--olive);
+    color: white
+}
+
+.time-slot:disabled {
+    background: #f2f0ec;
+    color: #aaa;
+    cursor: not-allowed;
+    text-decoration: line-through
+}
+
+.empty-state {
+    grid-column: 1/-1;
+    color: var(--muted);
+    font-size: 11px;
+    padding: 12px;
+    background: var(--cream)
+}
+
+.notes-label {
+    margin-top: 19px
+}
+
+.submit-button {
+    width: 100%;
+    margin-top: 22px
+}
+
+.form-message {
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 0
+}
+
+.form-message.error {
+    color: #a13d32
+}
+
+.form-message.success {
+    color: #426b43
+}
+
+footer {
+    background: #24251f;
+    color: #fff;
+    padding: 45px 12vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px
+}
+
+footer .brand small {
+    color: #b5b2a9
+}
+
+footer p {
+    font: italic 17px 'Playfair Display';
+    color: #d3c9b6
+}
+
+footer>small {
+    color: #aaa;
+    font-size: 9px
+}
+
+.admin-link {
+    font-size: 10px;
+    color: #c6c1b5
+}
+
+@media(max-width:850px) {
+    .hero {
+        padding: 60px 7vw;
+        gap: 5%
+    }
+
+    .section {
+        padding: 75px 7vw
+    }
+
+    .booking-section {
+        grid-template-columns: 1fr;
+        gap: 35px
+    }
+
+    .booking-intro {
+        position: static
+    }
+
+    .service-grid {
+        grid-template-columns: repeat(2, 1fr)
+    }
+
+    footer {
+        padding: 35px 7vw;
+        flex-wrap: wrap
+    }
+}
+
+@media(max-width:600px) {
+    .site-header {
+        height: 70px;
+        padding: 0 5vw
+    }
+
+    nav {
+        gap: 12px;
+        font-size: 10px
+    }
+
+    nav a:not(.nav-cta) {
+        display: none
+    }
+
+    .nav-cta {
+        padding: 11px 12px
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 55px 7vw 65px
+    }
+
+    .hero-art {
+        height: 300px;
+        width: 85%;
+        margin-top: 25px
+    }
+
+    .hero h1 {
+        font-size: 54px
+    }
+
+    .section {
+        padding: 65px 7vw
+    }
+
+    .section-heading {
+        display: block
+    }
+
+    .section-heading>p {
+        margin-top: 20px
+    }
+
+    .service-grid {
+        gap: 9px
+    }
+
+    .service-card {
+        padding: 20px 15px;
+        min-height: 150px
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+        gap: 30px
+    }
+
+    .about-image {
+        height: 270px
+    }
+
+    .booking-card {
+        padding: 23px 17px
+    }
+
+    .time-slots {
+        grid-template-columns: repeat(3, 1fr)
+    }
+
+    footer {
+        display: grid;
+        grid-template-columns: 1fr 1fr
+    }
+
+    footer p {
+        grid-column: 1/-1;
+        grid-row: 2
+    }
+
+    footer>small {
+        grid-column: 1/-1
+    }
+}
+
+.field-hint {
+    display: block;
+    color: #777;
+    font-size: 11px;
+    margin-top: 5px
+}

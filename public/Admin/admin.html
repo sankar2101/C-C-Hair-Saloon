@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Salon Admin</title>
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+
+<body>
+    <header><a href="/index.html" class="back">← View website</a><b>C & C UniSex Hair Design <span>ADMIN</span></b><button id="logout"
+            class="ghost hidden">Sign out</button></header>
+    <main>
+        <section id="loginPanel" class="login-card">
+            <p class="eyebrow">C&C UniSex Hair Design</p>
+            <h1>Welcome back.</h1>
+            <p>Sign in to manage your salon.</p>
+            <form id="loginForm"><label>Username<input name="username" required
+                        value="admin"></label><label>Password<input name="password" type="password" required
+                        placeholder="Admin password"></label><button class="primary">Sign in →</button>
+                <p id="loginMessage" class="message"></p>
+            </form>
+        </section>
+        <section id="dashboard" class="hidden">
+            <div class="welcome">
+                <div>
+                    <p class="eyebrow">OVERVIEW</p>
+                    <h1>Salon dashboard</h1>
+                    <p>Manage appointments, team and booking rules.</p>
+                </div>
+                <div class="stat"><span>Today's appointments</span><b id="todayCount">0</b></div>
+            </div>
+            <div class="tabs"><button class="tab active" data-tab="appointments">Appointments</button><button
+                    class="tab" data-tab="settings">Booking settings</button><button class="tab"
+                    data-tab="employees">Employees</button></div>
+            <section class="panel" id="appointmentsTab">
+                <div class="panel-head">
+                    <div>
+                        <h2>Appointments</h2>
+                        <p>Upcoming customer bookings</p>
+                    </div><label class="date-filter">Filter by date<input type="date" id="filterDate"></label>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Customer</th>
+                                <th>Phone</th>
+                                <th>Service</th>
+                                <th>Stylist</th>
+                                <th>Status</th>
+                                <th>Update</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appointmentRows">
+                            <tr>
+                                <td colspan="8">Loading…</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            <section class="panel hidden" id="settingsTab">
+                <div class="panel-head">
+                    <div>
+                        <h2>Booking parameters</h2>
+                        <p>Control the salon's daily schedule and appointment capacity.</p>
+                    </div>
+                </div>
+                <form id="settingsForm" class="settings-grid"><label>Salon name<input name="salonName"
+                            required></label><label>Opening time<input name="openTime" type="time"
+                            required></label><label>Closing time<input name="closeTime" type="time"
+                            required></label><label>Maximum customers per time slot<input name="maxPerSlot"
+                            type="number" min="1" max="100" required><small>Default is 7. This is the simultaneous
+                            booking limit.</small></label><label>Number of employees<input name="employeesCount"
+                            type="number" min="0" max="100" required><small>Employee directory is managed in the
+                            Employees tab.</small></label>
+                    <div class="full"><b>Daily schedule</b>
+                        <p class="subnote">Set working status, opening hours and maximum simultaneous bookings
+                            separately for each day.</p>
+                        <div class="schedule-grid">
+                            <div class="schedule-row" data-day="0"><label class="day-check"><input type="checkbox"
+                                        name="dayEnabled" value="0"> Sunday</label><label>Opens<input type="time"
+                                        name="dayOpen0" value="09:00"></label><label>Closes<input type="time"
+                                        name="dayClose0" value="18:00"></label><label>Max bookings<input type="number"
+                                        name="dayCap0" min="1" max="100" value="7"></label></div>
+                            <div class="schedule-row" data-day="1"><label class="day-check"><input type="checkbox"
+                                        name="dayEnabled" value="1"> Monday</label><label>Opens<input type="time"
+                                        name="dayOpen1" value="09:00"></label><label>Closes<input type="time"
+                                        name="dayClose1" value="18:00"></label><label>Max bookings<input type="number"
+                                        name="dayCap1" min="1" max="100" value="7"></label></div>
+                            <div class="schedule-row" data-day="2"><label class="day-check"><input type="checkbox"
+                                        name="dayEnabled" value="2"> Tuesday</label><label>Opens<input type="time"
+                                        name="dayOpen2" value="09:00"></label><label>Closes<input type="time"
+                                        name="dayClose2" value="18:00"></label><label>Max bookings<input type="number"
+                                        name="dayCap2" min="1" max="100" value="7"></label></div>
+                            <div class="schedule-row" data-day="3"><label class="day-check"><input type="checkbox"
+                                        name="dayEnabled" value="3"> Wednesday</label><label>Opens<input type="time"
+                                        name="dayOpen3" value="09:00"></label><label>Closes<input type="time"
+                                        name="dayClose3" value="18:00"></label><label>Max bookings<input type="number"
+                                        name="dayCap3" min="1" max="100" value="7"></label></div>
+                            <div class="schedule-row" data-day="4"><label class="day-check"><input type="checkbox"
+                                        name="dayEnabled" value="4"> Thursday</label><label>Opens<input type="time"
+                                        name="dayOpen4" value="09:00"></label><label>Closes<input type="time"
+                                        name="dayClose4" value="18:00"></label><label>Max bookings<input type="number"
+                                        name="dayCap4" min="1" max="100" value="7"></label></div>
+                            <div class="schedule-row" data-day="5"><label class="day-check"><input type="checkbox"
+                                        name="dayEnabled" value="5"> Friday</label><label>Opens<input type="time"
+                                        name="dayOpen5" value="09:00"></label><label>Closes<input type="time"
+                                        name="dayClose5" value="18:00"></label><label>Max bookings<input type="number"
+                                        name="dayCap5" min="1" max="100" value="7"></label></div>
+                            <div class="schedule-row" data-day="6"><label class="day-check"><input type="checkbox"
+                                        name="dayEnabled" value="6"> Saturday</label><label>Opens<input type="time"
+                                        name="dayOpen6" value="09:00"></label><label>Closes<input type="time"
+                                        name="dayClose6" value="18:00"></label><label>Max bookings<input type="number"
+                                        name="dayCap6" min="1" max="100" value="7"></label></div>
+                        </div>
+                    </div>
+                    <div class="full info-box">Appointment duration is fixed at <b>45 minutes</b>. Slots are generated
+                        from opening time until closing time.</div><button class="primary">Save booking settings
+                        →</button>
+                    <p id="settingsMessage" class="message"></p>
+                </form>
+            </section>
+            <section class="panel hidden" id="employeesTab">
+                <div class="panel-head">
+                    <div>
+                        <h2>Our team</h2>
+                        <p>Add and manage salon employees.</p>
+                    </div>
+                </div>
+                <form id="employeeForm" class="employee-form employee-form-expanded"><input name="name"
+                        placeholder="Employee name" required><input name="role" placeholder="Role (e.g. Senior Stylist)"
+                        value="Stylist"><label>Starts<input name="openTime" type="time" value="09:00"
+                            required></label><label>Ends<input name="closeTime" type="time" value="18:00"
+                            required></label>
+                    <div class="workday-picks"><b>Working days</b>
+                        <div class="day-picks"><label><input type="checkbox" name="workdays" value="0">
+                                Sun</label><label><input type="checkbox" name="workdays" value="1" checked>
+                                Mon</label><label><input type="checkbox" name="workdays" value="2" checked>
+                                Tue</label><label><input type="checkbox" name="workdays" value="3" checked>
+                                Wed</label><label><input type="checkbox" name="workdays" value="4" checked>
+                                Thu</label><label><input type="checkbox" name="workdays" value="5" checked>
+                                Fri</label><label><input type="checkbox" name="workdays" value="6" checked> Sat</label>
+                        </div>
+                    </div><button class="primary">Add employee +</button>
+                </form>
+                <div id="employeeList" class="employee-list"></div>
+                <div class="leave-panel">
+                    <h3>Employee leave / day off</h3>
+                    <form id="leaveForm" class="employee-form"><select name="employeeId" id="leaveEmployee" required>
+                            <option value="">Select employee</option>
+                        </select><input name="date" type="date" required><input name="note"
+                            placeholder="Reason (optional)"><button class="primary">Add day off</button></form>
+                    <div id="leaveList" class="employee-list"></div>
+                </div>
+            </section>
+        </section>
+    </main>
+    <script src="/js/admin.js"></script>
+</body>
+
+</html>
